@@ -1,0 +1,1 @@
+{"name":"Balise niveau 1","category":"Utilitaires","description":"Pyramide de 9 blocs de fer surmontée d'une balise (niveau 1).","author":"PlanCraft","groundLevel":1,"palette":{"A":"minecraft:beacon","B":"minecraft:iron_block"},"layers":[["BBB","BBB","BBB"],["",".A"]]}

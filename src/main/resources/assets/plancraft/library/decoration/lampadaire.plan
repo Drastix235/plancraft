@@ -1,0 +1,1 @@
+{"name":"Lampadaire","category":"Décoration","description":"Réverbère en fer forgé pour éclairer les chemins.","author":"PlanCraft","groundLevel":1,"palette":{"A":"minecraft:dark_oak_fence","B":"minecraft:lantern[hanging=true]","C":"minecraft:polished_andesite"},"layers":[[".C"],[".A"],[".A"],[".A"],["BAB"],["AAA"]]}

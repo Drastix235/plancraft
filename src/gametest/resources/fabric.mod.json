@@ -1,0 +1,11 @@
+{
+	"schemaVersion": 1,
+	"id": "plancraft-test",
+	"version": "1.0.0",
+	"name": "PlanCraft tests",
+	"environment": "client",
+	"entrypoints": {
+		"fabric-client-gametest": ["fr.plancraft.test.PlanCraftClientTest", "fr.plancraft.test.ShowcaseTest"]
+	},
+	"depends": { "plancraft": "*" }
+}

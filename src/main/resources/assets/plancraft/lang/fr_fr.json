@@ -1,0 +1,16 @@
+{
+  "key.category.plancraft.main": "PlanCraft (schématiques)",
+  "key.plancraft.open_library": "Ouvrir la bibliothèque",
+  "key.plancraft.show": "Afficher le plan",
+  "key.plancraft.hide": "Masquer le plan",
+  "key.plancraft.settings": "Réglages du plan",
+  "key.plancraft.move_here": "Déplacer le plan sur le bloc visé",
+  "key.plancraft.rotate": "Tourner le plan (90°)",
+  "key.plancraft.mirror": "Miroir du plan",
+  "key.plancraft.move_forward": "Plan : avancer",
+  "key.plancraft.move_back": "Plan : reculer",
+  "key.plancraft.move_left": "Plan : à gauche",
+  "key.plancraft.move_right": "Plan : à droite",
+  "key.plancraft.move_up": "Plan : monter",
+  "key.plancraft.move_down": "Plan : descendre"
+}

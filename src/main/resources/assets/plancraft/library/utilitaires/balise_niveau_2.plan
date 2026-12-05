@@ -1,0 +1,1 @@
+{"name":"Balise niveau 2","category":"Utilitaires","description":"Pyramide de 34 blocs de fer surmontée d'une balise (niveau 2).","author":"PlanCraft","groundLevel":1,"palette":{"A":"minecraft:beacon","B":"minecraft:iron_block"},"layers":[["BBBBB","BBBBB","BBBBB","BBBBB","BBBBB"],["",".BBB",".BBB",".BBB"],["","","..A"]]}

@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "plancraft",
+	"version": "${version}",
+	"name": "PlanCraft",
+	"description": "Bibliothèque de schématiques intégrée : choisis un plan, place-le en fantôme dans le monde et suis la liste des blocs à poser.",
+	"authors": ["Drastix235"],
+	"contact": {
+		"homepage": "https://github.com/Drastix235/plancraft",
+		"sources": "https://github.com/Drastix235/plancraft",
+		"issues": "https://github.com/Drastix235/plancraft/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/plancraft/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["fr.plancraft.PlanCraftClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

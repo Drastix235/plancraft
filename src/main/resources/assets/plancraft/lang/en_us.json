@@ -1,0 +1,16 @@
+{
+  "key.category.plancraft.main": "PlanCraft (schematics)",
+  "key.plancraft.open_library": "Open library",
+  "key.plancraft.show": "Show schematic",
+  "key.plancraft.hide": "Hide schematic",
+  "key.plancraft.settings": "Schematic settings",
+  "key.plancraft.move_here": "Move schematic to targeted block",
+  "key.plancraft.rotate": "Rotate schematic (90°)",
+  "key.plancraft.mirror": "Mirror schematic",
+  "key.plancraft.move_forward": "Schematic: forward",
+  "key.plancraft.move_back": "Schematic: back",
+  "key.plancraft.move_left": "Schematic: left",
+  "key.plancraft.move_right": "Schematic: right",
+  "key.plancraft.move_up": "Schematic: up",
+  "key.plancraft.move_down": "Schematic: down"
+}
