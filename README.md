@@ -3,132 +3,134 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Drastix235/plancraft/releases/latest"><img src="https://img.shields.io/github/v/release/Drastix235/plancraft?label=t%C3%A9l%C3%A9charger&color=2f6fb3&style=for-the-badge" alt="Télécharger"></a>
+  <a href="https://github.com/Drastix235/plancraft/releases/latest"><img src="https://img.shields.io/github/v/release/Drastix235/plancraft?label=download&color=2f6fb3&style=for-the-badge" alt="Download"></a>
   <img src="https://img.shields.io/badge/Minecraft-26.3-62b47a?style=for-the-badge" alt="Minecraft 26.3">
   <img src="https://img.shields.io/badge/Fabric-0.20.1+-dbd0b4?style=for-the-badge" alt="Fabric">
-  <img src="https://img.shields.io/badge/c%C3%B4t%C3%A9-client%20uniquement-8a63d2?style=for-the-badge" alt="Client">
+  <img src="https://img.shields.io/badge/side-client%20only-8a63d2?style=for-the-badge" alt="Client only">
 </p>
 
 <p align="center">
-  <b>Tu choisis un plan, il apparaît en fantôme devant toi, tu n'as plus qu'à poser les blocs.</b><br>
-  Comme Litematica, mais avec <b>sa propre bibliothèque de 41 constructions</b> : rien à télécharger, rien à chercher sur internet.
+  <b>Pick a build, it appears as a ghost in front of you, and all you have to do is place the blocks.</b><br>
+  Like Litematica, but with <b>its own library of 41 builds</b>: nothing to download, nothing to look up online.
 </p>
+
+> The mod's screens and build names are in French for now. Key names in the controls menu follow your game language (English or French).
 
 ---
 
-## ✨ En un coup d'œil
+## ✨ At a glance
 
 <p align="center">
-  <img src="docs/images/chantier.jpg" alt="Un chalet en cours de construction, affiché en fantôme" width="100%">
+  <img src="docs/images/chantier.jpg" alt="A chalet under construction, shown as a ghost" width="100%">
 </p>
 
-- 🏠 **Bibliothèque intégrée** : maisons, tours, fermes, portail du Nether, table d'enchantement niveau 30, balises, pixel art…
-- 👻 **Rendu fantôme** des blocs à poser, directement dans le monde.
-- 📋 **Liste des blocs sur le côté de l'écran**, mise à jour en temps réel pendant que tu construis.
-- 🎒 **Couleurs selon ton inventaire** : <span>🟢 tu en as assez · 🟡 il en manque · 🔴 tu n'en as pas</span>.
-- 🟥 **Erreurs repérées** : un bloc faux s'affiche en rouge, une mauvaise orientation en orange. Un bloc bien posé disparaît du fantôme.
-- ⌨️ **Une touche pour afficher, une touche pour masquer.**
-- 💾 Le plan est **mémorisé pour chaque monde, serveur et dimension**.
-- ⚡ **Très optimisé** (voir plus bas).
+- 🏠 **Built-in library**: houses, towers, farms, Nether portal, level 30 enchanting table, beacons, pixel art…
+- 👻 **Ghost rendering** of the blocks to place, right in the world.
+- 📋 **Block list on the side of the screen**, updated in real time as you build.
+- 🎒 **Colors based on your inventory**: <span>🟢 you have enough · 🟡 you're short · 🔴 you have none</span>.
+- 🟥 **Mistakes highlighted**: a wrong block shows in red, a wrong orientation in orange. A correctly placed block disappears from the ghost.
+- ⌨️ **One key to show, one key to hide.**
+- 💾 The build is **remembered for each world, server and dimension**.
+- ⚡ **Highly optimized** (see below).
 
 ---
 
-## 📚 La bibliothèque
+## 📚 The library
 
 <p align="center">
-  <img src="docs/images/bibliotheque.jpg" alt="Écran de la bibliothèque" width="100%">
+  <img src="docs/images/bibliotheque.jpg" alt="Library screen" width="100%">
 </p>
 
-Recherche, filtre par catégorie, **aperçu vu de dessus et de face**, taille, nombre de blocs et **liste complète des matériaux** avant même de commencer.
+Search, category filter, **top and front previews**, size, block count and the **full list of materials** before you even start.
 
-| Catégorie | Plans |
+| Category | Builds |
 |---|---|
-| 🏡 **Maisons** | Cabane du survivant · Maison de village · Chalet en pierre · Maison en bouleau · Grande longère · Maison moderne · Maison du désert · Igloo |
-| 🗼 **Tours** | Tour de guet · Phare · Tour de château · Tour de mage |
-| 🌾 **Fermes** | Champ de blé · Canne à sucre · Citrouilles et pastèques · Potager · Enclos à animaux |
-| 🛠️ **Utilitaires** | Portail du Nether (simple et décoré) · Table d'enchantement niveau 30 · Balises niveaux 1 à 4 · Atelier complet · Salle de stockage · Poste d'alchimie |
-| 🏰 **Structures** | Puits · Fontaine · Pont en pierre · Rempart de château · Pyramide |
-| 🌳 **Décoration** | Lampadaire · Jardin fleuri · Chêne géant · Arche d'entrée |
-| 🎨 **Pixel art** | Tête de Creeper · Cœur · Épée en diamant · Champignon · Smiley |
+| 🏡 **Houses** | Survivor's cabin · Village house · Stone chalet · Birch house · Large farmhouse · Modern house · Desert house · Igloo |
+| 🗼 **Towers** | Watchtower · Lighthouse · Castle tower · Mage tower |
+| 🌾 **Farms** | Wheat field · Sugar cane · Pumpkins and melons · Vegetable garden · Animal pen |
+| 🛠️ **Utilities** | Nether portal (plain and decorated) · Level 30 enchanting table · Level 1 to 4 beacons · Full workshop · Storage room · Brewing station |
+| 🏰 **Structures** | Well · Fountain · Stone bridge · Castle rampart · Pyramid |
+| 🌳 **Decoration** | Lamppost · Flower garden · Giant oak · Entrance arch |
+| 🎨 **Pixel art** | Creeper head · Heart · Diamond sword · Mushroom · Smiley |
 
-> Tu as déjà des fichiers ? Dépose tes **`.litematic`**, **`.schem`** (WorldEdit) ou **`.nbt`** (bloc de structure) dans `.minecraft/config/plancraft/schematics/` puis clique sur **Recharger** : ils apparaissent dans la catégorie *Mes schématiques*.
+> Already have files? Drop your **`.litematic`**, **`.schem`** (WorldEdit) or **`.nbt`** (structure block) files into `.minecraft/config/plancraft/schematics/`, then click **Recharger** (Reload): they show up in the *Mes schématiques* (My schematics) category.
 
 ---
 
-## 🧱 Construis couche par couche
+## 🧱 Build layer by layer
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/couches.jpg" alt="Affichage couche par couche"></td>
-    <td width="50%"><img src="docs/images/tour.jpg" alt="Tour de château à moitié construite"></td>
+    <td width="50%"><img src="docs/images/couches.jpg" alt="Layer by layer view"></td>
+    <td width="50%"><img src="docs/images/tour.jpg" alt="Half-built castle tower"></td>
   </tr>
   <tr>
-    <td align="center">Mode « jusqu'à la couche » : on ne voit que ce qu'il faut poser maintenant. Le bloc d'or posé au mauvais endroit est en rouge.</td>
-    <td align="center">Une tour de château de 784 blocs à 38 %. La liste te dit exactement ce qu'il reste.</td>
+    <td align="center">"Up to layer" mode: you only see what needs to be placed now. The misplaced gold block is shown in red.</td>
+    <td align="center">A 784-block castle tower at 38%. The list tells you exactly what's left.</td>
   </tr>
 </table>
 
-## 🎛️ Réglages du plan
+## 🎛️ Build settings
 
 <p align="center">
-  <img src="docs/images/reglages.jpg" alt="Écran des réglages" width="100%">
+  <img src="docs/images/reglages.jpg" alt="Settings screen" width="100%">
 </p>
 
-Déplace le plan bloc par bloc (<kbd>Maj</kbd> + clic = 10 blocs), pose-le sur le bloc que tu regardes, tourne-le, retourne-le en miroir, choisis la couche à afficher… Le jeu reste visible derrière, tu vois le plan bouger en direct.
+Move the build block by block (<kbd>Shift</kbd> + click = 10 blocks), place it on the block you're looking at, rotate it, mirror it, choose which layer to show… The game stays visible behind, so you see the build move live.
 
 ---
 
-## ⌨️ Touches
+## ⌨️ Keys
 
-Toutes modifiables dans *Options → Commandes → PlanCraft*.
+All of them can be changed in *Options → Controls → PlanCraft*.
 
-| Touche | Action |
+| Key | Action |
 |:---:|---|
-| <kbd>B</kbd> | Ouvrir la bibliothèque |
-| <kbd>V</kbd> | **Afficher** le plan |
-| <kbd>N</kbd> | **Masquer** le plan |
-| <kbd>K</kbd> | Réglages du plan |
-| <kbd>G</kbd> | Déplacer le plan sur le bloc visé |
-| <kbd>R</kbd> | Tourner de 90° |
-| <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> | Avancer / reculer / gauche / droite (selon ton regard) |
-| <kbd>Page ↑</kbd> <kbd>Page ↓</kbd> | Monter / descendre |
-| *(libre)* | Miroir |
+| <kbd>B</kbd> | Open the library |
+| <kbd>V</kbd> | **Show** the build |
+| <kbd>N</kbd> | **Hide** the build |
+| <kbd>K</kbd> | Build settings |
+| <kbd>G</kbd> | Move the build to the targeted block |
+| <kbd>R</kbd> | Rotate 90° |
+| <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> | Forward / back / left / right (relative to where you look) |
+| <kbd>Page ↑</kbd> <kbd>Page ↓</kbd> | Up / down |
+| *(unbound)* | Mirror |
 
 ---
 
 ## 📦 Installation
 
-1. Installe **[Fabric Loader](https://fabricmc.net/use/)** 0.20.1 ou plus pour **Minecraft 26.3**.
-2. Mets **[Fabric API](https://modrinth.com/mod/fabric-api)** dans ton dossier `mods`.
-3. Télécharge **`plancraft-1.0.0.jar`** depuis les [Releases](https://github.com/Drastix235/plancraft/releases/latest) et mets-le aussi dans `mods`.
-4. Lance le jeu et appuie sur <kbd>B</kbd>.
+1. Install **[Fabric Loader](https://fabricmc.net/use/)** 0.20.1 or later for **Minecraft 26.3**.
+2. Put **[Fabric API](https://modrinth.com/mod/fabric-api)** in your `mods` folder.
+3. Download **`plancraft-1.0.0.jar`** from the [Releases](https://github.com/Drastix235/plancraft/releases/latest) and put it in `mods` too.
+4. Launch the game and press <kbd>B</kbd>.
 
-Le mod est **100 % client** : il marche en solo comme sur n'importe quel serveur, sans rien installer côté serveur.
-
----
-
-## ⚡ Pourquoi il ne fait pas ramer
-
-- **Stockage compact** : chaque plan tient dans une palette et un tableau de `short`. Les 41 plans se chargent en ~30 ms.
-- **Vérification progressive** : au plus 20 000 blocs comparés au monde par tick, en commençant **autour du joueur** (réaction immédiate quand tu poses un bloc). Les compteurs de matériaux sont mis à jour **au fil de l'eau**, jamais recalculés en entier.
-- **Rendu par sections de 16×16×16** : chaque section garde son maillage prêt à l'emploi et **n'est reconstruite que si l'un de ses blocs change**.
-- **Faces cachées supprimées** entre blocs pleins, **blocs déjà posés non dessinés**, sections hors du champ de vision ou trop loin ignorées.
-- **Budget de 3 ms par image** pour les reconstructions : pas de saccade, même sur une grosse construction.
+The mod is **100% client-side**: it works in single player and on any server, with nothing to install on the server.
 
 ---
 
-## 🛠️ Compiler soi-même
+## ⚡ Why it doesn't lag
 
-Java 25 requis.
+- **Compact storage**: each build fits in a palette and an array of `short`. All 41 builds load in ~30 ms.
+- **Progressive checking**: at most 20,000 blocks compared with the world per tick, starting **around the player** (instant feedback when you place a block). Material counters are updated **incrementally**, never fully recomputed.
+- **Rendering in 16×16×16 sections**: each section keeps its mesh ready to use and **is only rebuilt when one of its blocks changes**.
+- **Hidden faces removed** between solid blocks, **already placed blocks not drawn**, sections out of view or too far away skipped.
+- **3 ms per frame budget** for rebuilds: no stutter, even on a large build.
+
+---
+
+## 🛠️ Building from source
+
+Java 25 required.
 
 ```bash
 ./gradlew build                 # → build/libs/plancraft-1.0.0.jar
-./gradlew runClientGameTest     # test automatique en jeu (crée un monde, place un plan, prend des captures)
-python tools/gen_library.py     # régénère la bibliothèque intégrée
+./gradlew runClientGameTest     # automated in-game test (creates a world, places a build, takes screenshots)
+python tools/gen_library.py     # regenerates the built-in library
 ```
 
-Les plans intégrés sont au format **`.plan`** (JSON lisible : palette + couches de caractères), générés par [`tools/gen_library.py`](tools/gen_library.py). Ajouter une construction prend quelques lignes de Python.
+The built-in builds use the **`.plan`** format (readable JSON: palette + character layers), generated by [`tools/gen_library.py`](tools/gen_library.py). Adding a build takes a few lines of Python.
 
-## 📄 Licence
+## 📄 License
 
 [MIT](LICENSE)
