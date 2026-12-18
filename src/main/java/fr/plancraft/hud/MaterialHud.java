@@ -1,5 +1,6 @@
 package fr.plancraft.hud;
 
+import fr.plancraft.Lang;
 import fr.plancraft.placement.Placement;
 import fr.plancraft.placement.PlacementManager;
 import fr.plancraft.placement.Verifier;
@@ -70,11 +71,11 @@ public final class MaterialHud {
 		g.outline(x, y, WIDTH, panelH, 0x6060A0FF);
 
 		// En-tête : nom + progression
-		String title = font.plainSubstrByWidth(s.name, WIDTH - 8);
+		String title = font.plainSubstrByWidth(s.displayName(), WIDTH - 8);
 		g.text(font, title, x + 4, y + 4, 0xFF9FD3FF, true);
 		int pct = totalItems == 0 ? 100 : (int) Math.floor(placedItems * 100.0 / totalItems);
-		String sub = placedItems + " / " + totalItems + " blocs  (" + pct + "%)";
-		if (!v.firstPassDone()) sub = "Analyse… " + sub;
+		String sub = Lang.str("hud.progress", placedItems, totalItems, pct);
+		if (!v.firstPassDone()) sub = Lang.str("hud.checking", sub);
 		g.text(font, sub, x + 4, y + 15, 0xFFCCCCCC, false);
 		int barX = x + 4, barY = y + 26, barW = WIDTH - 8;
 		g.fill(barX, barY, barX + barW, barY + 3, 0xFF303540);
@@ -82,7 +83,7 @@ public final class MaterialHud {
 
 		int ry = y + headerH;
 		if (todo.isEmpty()) {
-			g.text(font, "✔ Construction terminée !", x + 6, ry + 2, 0xFF50E070, true);
+			g.text(font, Lang.str("hud.finished"), x + 6, ry + 2, 0xFF50E070, true);
 			return;
 		}
 		for (int i = 0; i < shown; i++) {
@@ -101,8 +102,8 @@ public final class MaterialHud {
 			ry += ROW;
 		}
 		List<String> footer = new ArrayList<>();
-		if (todo.size() > shown) footer.add("+" + (todo.size() - shown) + " autres");
-		if (done > 0) footer.add(done + " terminé" + (done > 1 ? "s" : "") + " ✔");
+		if (todo.size() > shown) footer.add(Lang.str("hud.more", todo.size() - shown));
+		if (done > 0) footer.add(Lang.str(done > 1 ? "hud.done_many" : "hud.done_one", done));
 		if (!footer.isEmpty()) g.text(font, String.join("  ·  ", footer), x + 4, ry + 1, 0xFF8A8F99, false);
 	}
 }

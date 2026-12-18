@@ -1,5 +1,6 @@
 package fr.plancraft.gui;
 
+import fr.plancraft.Lang;
 import fr.plancraft.placement.LayerFilter;
 import fr.plancraft.placement.Placement;
 import fr.plancraft.placement.PlacementManager;
@@ -15,7 +16,7 @@ public class PlacementScreen extends Screen {
 	private Button layerModeButton;
 
 	public PlacementScreen(Screen parent) {
-		super(Component.literal("Réglages du plan"));
+		super(Lang.text("placement.title"));
 		this.parent = parent;
 	}
 
@@ -25,7 +26,7 @@ public class PlacementScreen extends Screen {
 		int cx = width / 2;
 		int y = height / 2 - 70;
 		if (p == null) {
-			addRenderableWidget(Button.builder(Component.literal("Ouvrir la bibliothèque"),
+			addRenderableWidget(Button.builder(Lang.text("placement.open_library"),
 					b -> minecraft.gui.setScreen(new LibraryScreen())).bounds(cx - 80, y + 40, 160, 20).build());
 			return;
 		}
@@ -39,11 +40,11 @@ public class PlacementScreen extends Screen {
 			addRenderableWidget(Button.builder(Component.literal(labels[a] + " + ▶"), b -> nudge(axis, 1))
 					.bounds(cx - 80, ry, 70, 20).build());
 		}
-		addRenderableWidget(Button.builder(Component.literal("Placer sur le bloc visé"), b -> PlacementManager.moveToTarget())
+		addRenderableWidget(Button.builder(Lang.text("placement.move_here"), b -> PlacementManager.moveToTarget())
 				.bounds(cx + 5, y, 150, 20).build());
-		addRenderableWidget(Button.builder(Component.literal("Tourner 90°"), b -> PlacementManager.rotate())
+		addRenderableWidget(Button.builder(Lang.text("placement.rotate"), b -> PlacementManager.rotate())
 				.bounds(cx + 5, y + 24, 73, 20).build());
-		addRenderableWidget(Button.builder(Component.literal("Miroir"), b -> PlacementManager.toggleMirror())
+		addRenderableWidget(Button.builder(Lang.text("placement.mirror"), b -> PlacementManager.toggleMirror())
 				.bounds(cx + 82, y + 24, 73, 20).build());
 		visibilityButton = addRenderableWidget(Button.builder(Component.empty(), b -> {
 			if (PlacementManager.isVisible()) PlacementManager.hide();
@@ -59,25 +60,25 @@ public class PlacementScreen extends Screen {
 			PlacementManager.setLayerFilter(new LayerFilter(next, f.layer()));
 			refreshLabels();
 		}).bounds(cx - 155, ly, 150, 20).build());
-		addRenderableWidget(Button.builder(Component.literal("Couche −"), b -> layer(-1)).bounds(cx + 5, ly, 73, 20).build());
-		addRenderableWidget(Button.builder(Component.literal("Couche +"), b -> layer(1)).bounds(cx + 82, ly, 73, 20).build());
+		addRenderableWidget(Button.builder(Lang.text("placement.layer_down"), b -> layer(-1)).bounds(cx + 5, ly, 73, 20).build());
+		addRenderableWidget(Button.builder(Lang.text("placement.layer_up"), b -> layer(1)).bounds(cx + 82, ly, 73, 20).build());
 
 		int by = ly + 34;
-		addRenderableWidget(Button.builder(Component.literal("Retirer le plan"), b -> {
+		addRenderableWidget(Button.builder(Lang.text("placement.remove"), b -> {
 			PlacementManager.remove();
 			onClose();
 		}).bounds(cx - 155, by, 100, 20).build());
-		addRenderableWidget(Button.builder(Component.literal("Bibliothèque"), b -> minecraft.gui.setScreen(new LibraryScreen()))
+		addRenderableWidget(Button.builder(Lang.text("placement.library"), b -> minecraft.gui.setScreen(new LibraryScreen()))
 				.bounds(cx - 50, by, 100, 20).build());
-		addRenderableWidget(Button.builder(Component.literal("Terminé"), b -> onClose()).bounds(cx + 55, by, 100, 20).build());
+		addRenderableWidget(Button.builder(Lang.text("placement.done"), b -> onClose()).bounds(cx + 55, by, 100, 20).build());
 		refreshLabels();
 	}
 
 	private void refreshLabels() {
 		if (visibilityButton != null)
-			visibilityButton.setMessage(Component.literal(PlacementManager.isVisible() ? "Masquer le plan" : "Afficher le plan"));
+			visibilityButton.setMessage(Lang.text(PlacementManager.isVisible() ? "placement.hide" : "placement.show"));
 		if (layerModeButton != null)
-			layerModeButton.setMessage(Component.literal(PlacementManager.layerFilter().mode().label));
+			layerModeButton.setMessage(Lang.text(PlacementManager.layerFilter().mode().key));
 	}
 
 	private void nudge(int axis, int dir) {
@@ -124,16 +125,16 @@ public class PlacementScreen extends Screen {
 		g.centeredText(font, title, cx, top + 6, 0xFFFFFFFF);
 		Placement p = PlacementManager.placement();
 		if (p == null) {
-			g.centeredText(font, "Aucun plan placé.", cx, top + 30, 0xFFAAAAAA);
+			g.centeredText(font, Lang.str("placement.none"), cx, top + 30, 0xFFAAAAAA);
 			return;
 		}
 		var o = p.origin();
-		g.centeredText(font, "« " + p.schematic.name + " »", cx, top + 18, 0xFF9FD3FF);
-		g.centeredText(font, "Origine " + o.getX() + " " + o.getY() + " " + o.getZ() + "   ·   rotation " + p.rotation() * 90
-				+ "°" + (p.mirror() ? "  ·  miroir" : "") + "  ·  Maj+clic = 10 blocs", cx, top + 30, 0xFFBBBBBB);
+		g.centeredText(font, Lang.str("placement.name", p.schematic.displayName()), cx, top + 18, 0xFF9FD3FF);
+		g.centeredText(font, Lang.str("placement.origin", o.getX(), o.getY(), o.getZ()) + "   ·   rotation " + p.rotation() * 90
+				+ "°" + (p.mirror() ? "  ·  " + Lang.str("placement.mirrored") : "") + "  ·  " + Lang.str("placement.shift"), cx, top + 30, 0xFFBBBBBB);
 		LayerFilter f = PlacementManager.layerFilter();
 		if (f.mode() != LayerFilter.Mode.ALL) {
-			g.text(font, "Couche " + (f.layer() + 1) + " / " + p.sizeY(), cx - 155, height / 2 + 36, 0xFFFFD050, false);
+			g.text(font, Lang.str("placement.layer", f.layer() + 1, p.sizeY()), cx - 155, height / 2 + 36, 0xFFFFD050, false);
 		}
 	}
 }

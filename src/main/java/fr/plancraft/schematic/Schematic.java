@@ -1,5 +1,6 @@
 package fr.plancraft.schematic;
 
+import fr.plancraft.Lang;
 import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.world.item.Item;
@@ -104,6 +105,24 @@ public final class Schematic {
 		}
 		paletteItem[i] = n == 0 ? Items.AIR : item;
 		paletteItemCount[i] = n;
+	}
+
+	public String displayName() {
+		return builtin ? Lang.library(name) : name;
+	}
+
+	public String displayCategory() {
+		return Lang.library(category);
+	}
+
+	public String displayDescription() {
+		return Lang.library(description);
+	}
+
+	/** Texte parcouru par la recherche : le français et la langue affichée. */
+	public String searchText() {
+		return String.join("\n", name, category, description, displayName(), displayCategory(), displayDescription())
+				.toLowerCase(java.util.Locale.ROOT);
 	}
 
 	public int index(int x, int y, int z) {

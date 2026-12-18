@@ -1,5 +1,6 @@
 package fr.plancraft.placement;
 
+import fr.plancraft.Lang;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
@@ -86,7 +87,7 @@ public final class PlacementManager {
 		p.setOrigin(new BlockPos(cx - w / 2, feet.getY() - schematic.groundLevel, cz - depth / 2));
 		set(p);
 		visible = true;
-		message(Component.literal("Plan « " + schematic.name + " » placé devant toi").withStyle(ChatFormatting.AQUA));
+		message(Lang.text("msg.placed", schematic.displayName()).withStyle(ChatFormatting.AQUA));
 	}
 
 	public static void set(Placement p) {
@@ -106,24 +107,24 @@ public final class PlacementManager {
 	public static void remove() {
 		if (placement == null) return;
 		set(null);
-		message(Component.literal("Plan retiré").withStyle(ChatFormatting.GRAY));
+		message(Lang.text("msg.removed").withStyle(ChatFormatting.GRAY));
 	}
 
 	public static void show() {
 		if (placement == null) {
-			message(Component.literal("Aucun plan placé — ouvre la bibliothèque").withStyle(ChatFormatting.YELLOW));
+			message(Lang.text("msg.none").withStyle(ChatFormatting.YELLOW));
 			return;
 		}
 		visible = true;
 		queueSave();
-		message(Component.literal("Plan affiché").withStyle(ChatFormatting.GREEN));
+		message(Lang.text("msg.shown").withStyle(ChatFormatting.GREEN));
 	}
 
 	public static void hide() {
 		if (placement == null) return;
 		visible = false;
 		queueSave();
-		message(Component.literal("Plan masqué").withStyle(ChatFormatting.GRAY));
+		message(Lang.text("msg.hidden").withStyle(ChatFormatting.GRAY));
 	}
 
 	public static void move(int dx, int dy, int dz) {
@@ -149,7 +150,7 @@ public final class PlacementManager {
 			target = mc.player.blockPosition();
 		}
 		moveTo(target.below(placement.schematic.groundLevel));
-		message(Component.literal("Plan déplacé en " + target.getX() + " " + target.getY() + " " + target.getZ()).withStyle(ChatFormatting.AQUA));
+		message(Lang.text("msg.moved", target.getX(), target.getY(), target.getZ()).withStyle(ChatFormatting.AQUA));
 	}
 
 	/** Déplacement relatif à la direction du regard : avant/arrière/gauche/droite. */
@@ -172,14 +173,14 @@ public final class PlacementManager {
 		verifier = new Verifier(placement, renderer);
 		renderer.setVerifier(verifier);
 		queueSave();
-		message(Component.literal("Rotation : " + placement.rotation() * 90 + "°").withStyle(ChatFormatting.AQUA));
+		message(Lang.text("msg.rotation", placement.rotation() * 90).withStyle(ChatFormatting.AQUA));
 	}
 
 	public static void toggleMirror() {
 		if (placement == null) return;
 		placement.setMirror(!placement.mirror());
 		transformChanged();
-		message(Component.literal(placement.mirror() ? "Miroir activé" : "Miroir désactivé").withStyle(ChatFormatting.AQUA));
+		message(Lang.text(placement.mirror() ? "msg.mirror_on" : "msg.mirror_off").withStyle(ChatFormatting.AQUA));
 	}
 
 	public static void setLayerFilter(LayerFilter filter) {

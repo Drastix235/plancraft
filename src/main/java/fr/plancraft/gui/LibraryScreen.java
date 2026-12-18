@@ -1,5 +1,6 @@
 package fr.plancraft.gui;
 
+import fr.plancraft.Lang;
 import fr.plancraft.placement.PlacementManager;
 import fr.plancraft.schematic.Schematic;
 import fr.plancraft.schematic.SchematicLibrary;
@@ -39,7 +40,7 @@ public class LibraryScreen extends Screen {
 	private int detailX, detailY, detailW, detailH;
 
 	public LibraryScreen() {
-		super(Component.literal("PlanCraft — Bibliothèque de plans"));
+		super(Lang.text("library.title"));
 	}
 
 	@Override
@@ -57,8 +58,8 @@ public class LibraryScreen extends Screen {
 		detailW = width - detailX - margin;
 		detailH = height - detailY - 36;
 
-		search = new EditBox(font, listX, 28, listW, 18, Component.literal("Rechercher"));
-		search.setHint(Component.literal("Rechercher un plan…"));
+		search = new EditBox(font, listX, 28, listW, 18, Lang.text("library.search"));
+		search.setHint(Lang.text("library.search_hint"));
 		search.setValue(lastSearch);
 		search.setResponder(s -> {
 			lastSearch = s;
@@ -77,22 +78,22 @@ public class LibraryScreen extends Screen {
 		int by = height - 28;
 		int bw = Math.min(118, (width - 2 * margin - 4 * 4) / 5);
 		int bx = margin;
-		placeButton = addRenderableWidget(Button.builder(Component.literal("Placer"), b -> placeSelected())
+		placeButton = addRenderableWidget(Button.builder(Lang.text("library.place"), b -> placeSelected())
 				.bounds(bx, by, bw, 20).build());
 		bx += bw + 4;
-		adjustButton = addRenderableWidget(Button.builder(Component.literal("Réglages"),
+		adjustButton = addRenderableWidget(Button.builder(Lang.text("library.settings"),
 				b -> minecraft.gui.setScreen(new PlacementScreen(this))).bounds(bx, by, bw, 20).build());
 		bx += bw + 4;
-		addRenderableWidget(Button.builder(Component.literal("Mes fichiers"),
+		addRenderableWidget(Button.builder(Lang.text("library.files"),
 				b -> FolderOpener.open(SchematicLibrary.userFolder())).bounds(bx, by, bw, 20).build());
 		bx += bw + 4;
-		addRenderableWidget(Button.builder(Component.literal("Recharger"), b -> {
+		addRenderableWidget(Button.builder(Lang.text("library.reload"), b -> {
 			SchematicLibrary.reload();
 			Previews.clear();
 			rebuildWidgets();
 		}).bounds(bx, by, bw, 20).build());
 		bx += bw + 4;
-		addRenderableWidget(Button.builder(Component.literal("Fermer"), b -> onClose()).bounds(bx, by, bw, 20).build());
+		addRenderableWidget(Button.builder(Lang.text("library.close"), b -> onClose()).bounds(bx, by, bw, 20).build());
 
 		refilter();
 		if (selected == null && lastSelected != null) selected = SchematicLibrary.get(lastSelected);
@@ -101,7 +102,7 @@ public class LibraryScreen extends Screen {
 	}
 
 	private void updateCategoryLabel() {
-		categoryButton.setMessage(Component.literal("Catégorie : " + categories.get(categoryIndex) + "  ▶"));
+		categoryButton.setMessage(Lang.text("library.category", Lang.library(categories.get(categoryIndex))));
 	}
 
 	private void updateButtons() {
@@ -115,9 +116,7 @@ public class LibraryScreen extends Screen {
 		String q = lastSearch.trim().toLowerCase(Locale.ROOT);
 		for (Schematic s : SchematicLibrary.all()) {
 			if (!cat.equals(SchematicLibrary.ALL) && !s.category.equals(cat)) continue;
-			if (!q.isEmpty() && !(s.name.toLowerCase(Locale.ROOT).contains(q)
-					|| s.category.toLowerCase(Locale.ROOT).contains(q)
-					|| s.description.toLowerCase(Locale.ROOT).contains(q))) continue;
+			if (!q.isEmpty() && !s.searchText().contains(q)) continue;
 			filtered.add(s);
 		}
 		scroll = Math.max(0, Math.min(scroll, maxScroll()));
@@ -188,13 +187,13 @@ public class LibraryScreen extends Screen {
 					&& mouseY >= listY && mouseY < listY + listH;
 			if (s == selected) g.fill(listX, ry, listX + listW, ry + ROW_H, 0xC0305080);
 			else if (hover) g.fill(listX, ry, listX + listW, ry + ROW_H, 0x60406080);
-			g.text(font, font.plainSubstrByWidth(s.name, listW - 10), listX + 5, ry + 3, 0xFFFFFFFF, false);
-			String info = s.sizeX + "×" + s.sizeY + "×" + s.sizeZ + " · " + s.blockCount + " blocs · " + s.category;
+			g.text(font, font.plainSubstrByWidth(s.displayName(), listW - 10), listX + 5, ry + 3, 0xFFFFFFFF, false);
+			String info = s.sizeX + "×" + s.sizeY + "×" + s.sizeZ + " · " + Lang.str("blocks", s.blockCount) + " · " + s.displayCategory();
 			g.text(font, font.plainSubstrByWidth(info, listW - 10), listX + 5, ry + 13, 0xFF9AA4B0, false);
 		}
 		g.disableScissor();
 		if (filtered.isEmpty()) {
-			g.centeredText(font, "Aucun plan trouvé", listX + listW / 2, listY + 20, 0xFFAAAAAA);
+			g.centeredText(font, Lang.str("library.none"), listX + listW / 2, listY + 20, 0xFFAAAAAA);
 		}
 		// Barre de défilement
 		if (maxScroll() > 0) {
@@ -206,33 +205,34 @@ public class LibraryScreen extends Screen {
 		// Détails
 		g.fill(detailX, detailY, detailX + detailW, detailY + detailH, 0x90000000);
 		if (selected == null) {
-			g.centeredText(font, "Choisis un plan dans la liste", detailX + detailW / 2, detailY + 20, 0xFFAAAAAA);
+			g.centeredText(font, Lang.str("library.pick"), detailX + detailW / 2, detailY + 20, 0xFFAAAAAA);
 			return;
 		}
 		Schematic s = selected;
 		int x = detailX + 8, y = detailY + 8;
-		g.text(font, s.name, x, y, 0xFF9FD3FF, true);
+		g.text(font, s.displayName(), x, y, 0xFF9FD3FF, true);
 		y += 12;
-		g.text(font, font.plainSubstrByWidth(s.category + "  ·  par " + s.author + (s.builtin ? "" : "  ·  fichier perso"), detailW - 16), x, y, 0xFF9AA4B0, false);
+		g.text(font, font.plainSubstrByWidth(s.displayCategory() + "  ·  " + Lang.str("library.by", s.author) + (s.builtin ? "" : "  ·  " + Lang.str("library.own_file")), detailW - 16), x, y, 0xFF9AA4B0, false);
 		y += 12;
-		g.text(font, font.plainSubstrByWidth(s.sizeX + " × " + s.sizeY + " × " + s.sizeZ + " (L×H×P)  ·  " + s.blockCount + " blocs", detailW - 16), x, y, 0xFFDDDDDD, false);
+		g.text(font, font.plainSubstrByWidth(s.sizeX + " × " + s.sizeY + " × " + s.sizeZ + " " + Lang.str("library.axes") + "  ·  " + Lang.str("blocks", s.blockCount), detailW - 16), x, y, 0xFFDDDDDD, false);
 		y += 12;
-		if (!s.description.isEmpty()) {
-			y = g.textWithWordWrap(font, Component.literal(s.description), x, y, detailW - 16, 0xFFCCCCCC) + 4;
+		String description = s.displayDescription();
+		if (!description.isEmpty()) {
+			y = g.textWithWordWrap(font, Component.literal(description), x, y, detailW - 16, 0xFFCCCCCC) + 4;
 		}
 
 		// Aperçus
 		int pw = (detailW - 24) / 2;
 		int ph = Math.max(34, Math.min(110, detailH / 4));
-		g.text(font, "Vue de dessus", x, y, 0xFF808890, false);
-		g.text(font, "Façade", x + pw + 8, y, 0xFF808890, false);
+		g.text(font, Lang.str("library.top"), x, y, 0xFF808890, false);
+		g.text(font, Lang.str("library.front"), x + pw + 8, y, 0xFF808890, false);
 		y += 10;
 		Previews.drawTop(g, s, x, y, pw, ph);
 		Previews.drawFront(g, s, x + pw + 8, y, pw, ph);
 		y += ph + 8;
 
 		// Matériaux
-		g.text(font, "Matériaux (" + s.totalItems() + ")", x, y, 0xFFFFFFFF, true);
+		g.text(font, Lang.str("library.materials", s.totalItems()), x, y, 0xFFFFFFFF, true);
 		y += 12;
 		int colW = 76;
 		int cols = Math.max(1, (detailW - 16) / colW);

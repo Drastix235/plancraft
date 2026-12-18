@@ -1,5 +1,6 @@
 package fr.plancraft.schematic;
 
+import fr.plancraft.Lang;
 import fr.plancraft.PlanCraftClient;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
@@ -87,7 +88,7 @@ public final class SchematicLibrary {
 	public static synchronized List<Schematic> all() {
 		ensureLoaded();
 		List<Schematic> list = new ArrayList<>(ENTRIES.values());
-		list.sort(Comparator.comparing((Schematic s) -> s.category).thenComparing(s -> s.name));
+		list.sort(Comparator.comparing(Schematic::displayCategory).thenComparing(Schematic::displayName));
 		return list;
 	}
 
@@ -98,7 +99,7 @@ public final class SchematicLibrary {
 
 	public static synchronized List<String> categories() {
 		ensureLoaded();
-		TreeSet<String> set = new TreeSet<>();
+		TreeSet<String> set = new TreeSet<>(Comparator.comparing((String c) -> Lang.library(c)).thenComparing(c -> c));
 		for (Schematic s : ENTRIES.values()) set.add(s.category);
 		List<String> list = new ArrayList<>();
 		list.add(ALL);

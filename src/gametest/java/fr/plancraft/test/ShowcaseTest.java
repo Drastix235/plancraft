@@ -29,14 +29,16 @@ public class ShowcaseTest implements FabricClientGameTest {
 	public void runTest(ClientGameTestContext ctx) {
 		if (!"1".equals(System.getenv("PLANCRAFT_SHOWCASE"))) return;
 
+		// Langue des captures : PLANCRAFT_LANG=fr_fr pour le français
+		String lang = System.getenv().getOrDefault("PLANCRAFT_LANG", "en_us");
 		ctx.getInput().resizeWindow(1920, 1080);
 		ctx.runOnClient(mc -> {
 			mc.options.guiScale().set(3);
 			mc.options.renderDistance().set(12);
 			mc.options.fov().set(80);
 			mc.options.bobView().set(false);
-			mc.options.languageCode = "fr_fr";
-			mc.getLanguageManager().setSelected("fr_fr");
+			mc.options.languageCode = lang;
+			mc.getLanguageManager().setSelected(lang);
 		});
 		CompletableFuture<Void> reload = ctx.computeOnClient(mc -> mc.reloadResourcePacks());
 		ctx.waitFor(mc -> reload.isDone() && mc.gui.overlay() == null, 1200);
